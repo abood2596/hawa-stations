@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "updated": "2026-12-22T17:21:17Z",
+  "stations": [
+    {
+      "id": "hawa-pinned-makan-33",
+      "name": "راديو مكان",
+      "links": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_MAKAN.mp3",
+        "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/radio/radio_makan/live.livx/playlist.m3u8?renditions",
+        "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/makan/live.livx/playlist.m3u8?renditions&fmp4&relativePaths"
+      ],
+      "aliases": [
+        "makan 33",
+        "مكان 33",
+        "radio makan"
+      ],
+      "tags": "أخبار,حوارات",
+      "country": "Palestine",
+      "countryCode": "PS",
+      "language": "arabic",
+      "codec": "MP3",
+      "bitrate": 128
+    }
+  ],
+  "links": {}
+}
