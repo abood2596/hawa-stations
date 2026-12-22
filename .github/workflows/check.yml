@@ -1,0 +1,45 @@
+name: Check station links
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  push:
+    branches: [main]
+    paths: [stations.json, check.py, .github/workflows/check.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check.py
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add published
+          git diff --cached --quiet && exit 0
+          git commit -qm "Daily link check"
+          git pull -q --rebase && git push -q
+      # One open issue at a time: GitHub mails it to the repository's owner.
+      - name: Alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list --label links --state open --json number --jq '.[0].number // empty')
+          if [ -f alert.md ]; then
+            gh label create links --color D93F0B --force
+            if [ -n "$open" ]; then gh issue edit "$open" --body-file alert.md
+            else gh issue create --title "رابط محطة بدو نظرة" --label links --assignee "$GITHUB_REPOSITORY_OWNER" --body-file alert.md; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "كل الروابط رجعت تشتغل."
+          fi
